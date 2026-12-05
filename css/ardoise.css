@@ -8,7 +8,7 @@
   --ar-bg:#1e2326; --ar-surface:#272d31; --ar-soft:#2f363a; --ar-ink:#eef0ee; --ar-muted:#a2aaae; --ar-line:#3a4246;
   --ar-accent:#c9a46a; --ar-accent-ink:#1e2326; --ar-rouge:#d3263a;
   --ar-pierre:#f4f3f0; --ar-encre:#1e2326; --ar-encre-2:#55606a; --ar-trait:#dedbd3;
-  --ar-display:"Newsreader", Georgia, "Times New Roman", serif;
+  --ar-display:"Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
   --ar-body:"Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
   --ar-mono:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
   --ar-r:6px;
@@ -19,7 +19,7 @@
   --font:var(--ar-body); --radius:var(--ar-r); --radius-lg:var(--ar-r);
 }
 body{font-family:var(--ar-body);background:var(--ar-pierre);color:var(--ar-encre)}
-h1,h2,h3,.section__title,.page-header h1{font-family:var(--ar-display);font-weight:500;letter-spacing:-.01em;text-wrap:balance}
+h1,h2,h3,.section__title,.page-header h1{font-family:var(--ar-display);font-weight:640;letter-spacing:-.018em;text-wrap:balance}
 .section__label,.page-header__label,.service-block__label{font-family:var(--ar-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ar-accent)!important;background:none!important;padding:0!important}
 
 /* ---------- Navigation ---------- */
@@ -50,7 +50,7 @@ h1,h2,h3,.section__title,.page-header h1{font-family:var(--ar-display);font-weig
 /* ---------- Blocs repeints (pages intérieures) ---------- */
 .zone-block--red,.zone-block--green,.zone-block--dark{background:var(--ar-bg)!important;color:var(--ar-ink)!important}
 .cta-section{background:var(--ar-bg)!important;color:var(--ar-ink)}
-.cta-section h2{font-family:var(--ar-display);font-weight:500}
+.cta-section h2{font-family:var(--ar-display);font-weight:640}
 .blog-card,.value-card,.team-card,.form-card,.why-card,.service-visual{border-radius:var(--ar-r)!important}
 .blog-card__cat{background:var(--ar-encre)!important;color:var(--ar-pierre)!important;border-radius:999px}
 
@@ -70,7 +70,7 @@ h1,h2,h3,.section__title,.page-header h1{font-family:var(--ar-display);font-weig
    ============================================================ */
 .ar{background:var(--ar-bg);color:var(--ar-ink);font-size:16px;line-height:1.55}
 .ar-wrap{max-width:1200px;margin:0 auto;padding:0 24px}
-.ar h1,.ar h2,.ar h3{font-family:var(--ar-display);font-weight:500;color:inherit;margin:0}
+.ar h1,.ar h2,.ar h3{font-family:var(--ar-display);font-weight:640;letter-spacing:-.018em;color:inherit;margin:0}
 .ar-eyebrow{font-family:var(--ar-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ar-accent);transition:color .4s}
 .ar-h2{font-size:clamp(30px,4.2vw,48px);line-height:1.08;margin-top:10px!important}
 .ar-blk{padding:88px 0}
@@ -242,3 +242,6 @@ h1,h2,h3,.section__title,.page-header h1{font-family:var(--ar-display);font-weig
   .ar-more{display:inline-block;padding:12px 0;margin:-12px 0;border-bottom:0;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
   .nav__burger{padding:14px;margin:-6px}
 }
+/* 05/12/2026 : titres Schibsted Grotesk (police du logo A2T) */
+h1,.ar h1,.page-header h1{font-weight:720;letter-spacing:-.025em}
+h1 em,.ar h1 em{font-weight:680}
