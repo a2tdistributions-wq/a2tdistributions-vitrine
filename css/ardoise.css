@@ -245,3 +245,16 @@ h1,h2,h3,.section__title,.page-header h1{font-family:var(--ar-display);font-weig
 /* 05/12/2026 : titres Schibsted Grotesk (police du logo A2T) */
 h1,.ar h1,.page-header h1{font-weight:720;letter-spacing:-.025em}
 h1 em,.ar h1 em{font-weight:680}
+/* 07/12/2026 : accueil, 3 derniers articles du blog */
+.ar-arts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media (max-width:900px){.ar-arts{grid-template-columns:1fr}}
+.ar-art{display:flex;flex-direction:column;background:var(--ar-surface);border:1px solid var(--ar-line);border-radius:var(--ar-r);overflow:hidden;color:var(--ar-ink);text-decoration:none;transition:background .3s,border-color .3s}
+.ar-art:hover{background:var(--ar-soft);border-color:var(--ar-accent)}
+.ar-art-img{display:block;aspect-ratio:16/10;background:var(--ar-soft);overflow:hidden}
+.ar-art-img img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.ar-art:hover .ar-art-img img{transform:scale(1.04)}
+.ar-art-txt{display:flex;flex-direction:column;gap:8px;padding:18px 18px 20px}
+.ar-art-txt i{font-style:normal;font-family:var(--ar-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ar-accent)}
+.ar-art-txt b{font-family:var(--ar-display);font-size:19px;line-height:1.25;font-weight:650}
+.ar-art-txt small{font-size:15px;line-height:1.5;color:var(--ar-muted)}
+@media (prefers-reduced-motion:reduce){.ar-art-img img{transition:none}.ar-art:hover .ar-art-img img{transform:none}}
