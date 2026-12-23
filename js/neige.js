@@ -9,7 +9,7 @@
   var c=null,raf=0,fl=[],W,H,D,g,av=0;
   function flocon(r){var s=document.createElement('canvas'),x,t=Math.ceil(r*4);s.width=s.height=t;x=s.getContext('2d');
     x.shadowColor='rgba(50,85,130,1)';x.shadowBlur=r*1.1;x.fillStyle='#fff';x.beginPath();x.arc(t/2,t/2,r,0,6.3);x.fill();return s;}
-  function taille(){D=Math.min(window.devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;g.setTransform(D,0,0,D,0,0);}
+  function taille(){if(!c)return;D=Math.min(window.devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;g.setTransform(D,0,0,D,0,0);}
   function semer(){var n=W<768?28:60,i,r;fl=[];for(i=0;i<n;i++){r=1.4+Math.random()*(W<768?2.2:3);
     fl.push({x:Math.random()*W,y:Math.random()*H,r:r,s:flocon(r*2),v:16+r*11,p:Math.random()*6.3,a:.55+Math.random()*.4});}}
   function pas(t){raf=requestAnimationFrame(pas);var d=Math.min((t-av)/1000,.05);if(t-av<30)return;av=t;g.clearRect(0,0,W,H);
