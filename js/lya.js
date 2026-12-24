@@ -12,6 +12,13 @@
   var KEY = 'a2t-lya-fr';
   // aussi chargée par ouverture-france.fr (script dans le bloc « Nos partenaires » de FD Manager)
   var SITE = location.hostname.replace(/^www\./, '');
+  // neige des fêtes sur ouverture-france.fr (accueil + nos services) ; neige.js s'arrête seul le 04/01/2027
+  if (/ouverture-france/.test(SITE) && /^\/(index\.html|nos-services.*)?$/.test(location.pathname) && Date.now() < Date.parse('2027-01-04T00:00:00+01:00')) {
+    var neige = document.createElement('script');
+    neige.src = 'https://www.a2tdistributions.fr/js/neige.js?v=20261223b';
+    neige.async = true;
+    document.head.appendChild(neige);
+  }
   var CONTACT = /ouverture-france/.test(SITE) ? '/contactez-votre-expert-menuiserie-cleguer.html' : '/contact';
   var pageSlug = (location.pathname.replace(/^\/|\/$/g, '').replace(/\.html$/, '').replace(/\//g, '-')) || 'accueil';
 
