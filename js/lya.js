@@ -15,7 +15,7 @@
   // neige des fêtes sur ouverture-france.fr (accueil + nos services) ; neige.js s'arrête seul le 04/01/2027
   if (/ouverture-france/.test(SITE) && /^\/(index\.html|nos-services.*)?$/.test(location.pathname) && Date.now() < Date.parse('2027-01-04T00:00:00+01:00')) {
     var neige = document.createElement('script');
-    neige.src = 'https://www.a2tdistributions.fr/js/neige.js?v=20261223b';
+    neige.src = 'https://www.a2tdistributions.fr/js/neige.js?v=20261224';
     neige.async = true;
     document.head.appendChild(neige);
   }
