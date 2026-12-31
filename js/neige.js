@@ -1,3 +1,64 @@
+/* Feu d'artifice du Nouvel An 2027 : UNE fois par visiteur, à sa première visite entre le 01/01 et le 06/01/2027 inclus.
+   Ne bloque aucun clic, s'efface au premier geste, sans animation si le visiteur les a réduites. Aperçu : ajouter ?voeux=2027 à l'adresse. */
+(function(){
+  var AN=Date.parse('2027-01-01T00:00:00+01:00'),FIN=Date.parse('2027-01-07T00:00:00+01:00'),CLE='voeux-2027';
+  var essai=/[?&]voeux=2027/.test(location.search),fini=0;
+  if(window.__feux2027)return;window.__feux2027=1;
+  if(!essai){
+    if(Date.now()>=FIN||/bot|crawl|spider|slurp|lighthouse|pagespeed|headless/i.test(navigator.userAgent))return;
+    try{if(localStorage.getItem(CLE))return;}catch(e){return;}
+  }
+  var calme=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var TEINTES=['#ffd27a','#ff5a4d','#fff4dc','#6fc3ff','#ffa23d'];
+  function lancer(){
+    if(document.hidden){document.addEventListener('visibilitychange',function v(){if(!document.hidden){document.removeEventListener('visibilitychange',v);lancer();}});return;}
+    if(!essai){if(Date.now()>=FIN)return;try{if(localStorage.getItem(CLE))return;localStorage.setItem(CLE,'1');}catch(e){return;}}
+    var boite=document.createElement('div'),carte=document.createElement('div'),c=null,g,W,H,D,raf=0,av=0,debut=0,prochain=0,fus=[],ecl=[];
+    boite.id='voeux-2027';
+    boite.style.cssText='position:fixed;inset:0;z-index:10040;pointer-events:none;opacity:0;transition:opacity .5s ease;display:flex;align-items:center;justify-content:center;padding:16px 16px 19vh'+(calme?'':';background:rgba(6,10,24,.78)');
+    if(!calme){c=document.createElement('canvas');g=c.getContext('2d');c.setAttribute('aria-hidden','true');c.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none';boite.appendChild(c);}
+    carte.setAttribute('role','status');
+    carte.style.cssText='position:relative;pointer-events:auto;box-sizing:border-box;width:min(440px,100%);padding:30px 30px 28px;text-align:center;color:#fff;background:#1e2326;border:1px solid #e3bd82;border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.45)';
+    var h=document.querySelector('h1,h2'),police=h?getComputedStyle(h).fontFamily:'inherit';
+    function ligne(t,s){var e=document.createElement('div');e.textContent=t;e.style.cssText=s;carte.appendChild(e);return e;}
+    ligne('Bonne année 2027','font-size:clamp(24px,7.2vw,36px);line-height:1.12;font-weight:700;color:#e3bd82').style.fontFamily=police;
+    ligne('Toute l’équipe d’A2T Distributions vous remercie de votre confiance et vous souhaite une belle et heureuse année.','margin-top:12px;font-size:17px;line-height:1.5;color:#fff');
+    var x=document.createElement('button');x.type='button';x.textContent='×';x.setAttribute('aria-label','Fermer les vœux');
+    x.style.cssText='position:absolute;top:2px;right:2px;width:44px;height:44px;min-width:44px;padding:0;margin:0;border:0;background:transparent;color:#fff;font-size:24px;line-height:1;cursor:pointer';
+    carte.appendChild(x);boite.appendChild(carte);document.body.appendChild(boite);
+
+    function taille(){D=Math.min(window.devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;g.setTransform(D,0,0,D,0,0);g.lineCap='round';}
+    function fusee(){var t=TEINTES[Math.random()*TEINTES.length|0],haut=H*(.1+Math.random()*.24);
+      fus.push({x:W*(.1+Math.random()*.8),y:H+8,b:haut,v:Math.sqrt(2*H*.75*(H-haut)),t:t,u:TEINTES[Math.random()*TEINTES.length|0]});}
+    function eclater(f){var n=W<768?46:84,R=Math.min(W,H)*(W<768?.62:.6),i,a,v;
+      for(i=0;i<n;i++){a=i/n*6.283+Math.random()*.08;v=R*(i%3?.85+Math.random()*.2:.45+Math.random()*.15);
+        ecl.push({x:f.x,y:f.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,o:1,d:.5+Math.random()*.22,t:i%3?f.t:f.u});}}
+    function pas(t){
+      raf=requestAnimationFrame(pas);var d=Math.min((t-av)/1000,.04),s=(t-debut)/1000,i,p,px,py,k;av=t;
+      g.globalCompositeOperation='destination-out';g.globalAlpha=1;g.fillStyle='rgba(0,0,0,'+Math.min(1,d*9)+')';g.fillRect(0,0,W,H);
+      g.globalCompositeOperation='lighter';
+      if(s<7.2&&s>prochain){fusee();if(W>=768&&Math.random()<.5)fusee();prochain=s+(s>5.6?.22:.5+Math.random()*.35);}
+      for(i=fus.length;i--;){p=fus[i];py=p.y;p.y-=p.v*d;p.v-=H*.75*d;
+        g.globalAlpha=.9;g.strokeStyle='#ffe9b8';g.lineWidth=2.2;g.beginPath();g.moveTo(p.x,py+5);g.lineTo(p.x,p.y);g.stroke();
+        if(p.y<=p.b||p.v<H*.12){eclater(p);fus.splice(i,1);}}
+      k=Math.exp(-2.1*d);
+      for(i=ecl.length;i--;){p=ecl[i];px=p.x;py=p.y;p.vx*=k;p.vy=p.vy*k+H*.13*d;p.x+=p.vx*d;p.y+=p.vy*d;p.o-=p.d*d;
+        if(p.o<=0){ecl.splice(i,1);continue;}
+        g.globalAlpha=p.o*(p.o<.4&&Math.random()<.35?.3:1);g.strokeStyle=p.t;g.lineWidth=W<768?2:2.6;g.beginPath();g.moveTo(px,py);g.lineTo(p.x,p.y);g.stroke();}
+    }
+    var gestes=['pointerdown','wheel','touchmove','keydown'];
+    function fermer(){if(fini)return;fini=1;gestes.forEach(function(n){removeEventListener(n,geste,true);});boite.style.opacity='0';boite.style.transition='opacity .35s ease';carte.style.pointerEvents='none';
+      setTimeout(function(){cancelAnimationFrame(raf);boite.remove();},400);}
+    function geste(e){if(e.type==='pointerdown'&&carte.contains(e.target))return;fermer();}
+    x.onclick=fermer;
+    if(c){taille();addEventListener('resize',function(){if(!fini)taille();},{passive:true});}
+    requestAnimationFrame(function(t){boite.style.opacity='1';if(c){av=debut=t;raf=requestAnimationFrame(pas);}});
+    setTimeout(function(){gestes.forEach(function(n){addEventListener(n,geste,{capture:true,passive:true});});},300);
+    setTimeout(fermer,9800);
+  }
+  function pret(){var a=AN-Date.now();if(essai||a<=0)setTimeout(lancer,900);else if(a<432e5)setTimeout(lancer,a+300);}
+  if(document.readyState==='complete')pret();else addEventListener('load',pret);
+})();
 /* Neige des fêtes 2026-2027 (A2T .com et .fr) : s'arrête toute seule le 04/01/2027.
    Chargé après la page, ne bloque aucun clic, coupé si le visiteur a réduit les animations. */
 (function(){
